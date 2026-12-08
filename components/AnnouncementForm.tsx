@@ -77,7 +77,6 @@ export function AnnouncementForm({ onSuccess }: AnnouncementFormProps) {
         text: "DISPATCH LOGGED & BROADCAST TO FIELD AGENTS.",
       });
 
-      // Clear form
       setTitle("");
       setMessage("");
       setCategory("Event");
@@ -98,59 +97,57 @@ export function AnnouncementForm({ onSuccess }: AnnouncementFormProps) {
   };
 
   return (
-    <div className="border border-bureau-border bg-[#0b0f16] p-6 sm:p-8">
+    <div className="relative py-8 sm:py-10 border-t border-b border-white/[0.08]">
+      <span aria-hidden="true" className="hidden sm:block absolute top-2 left-0 font-mono text-[10px] text-white/25">+</span>
+      <span aria-hidden="true" className="hidden sm:block absolute top-2 right-0 font-mono text-[10px] text-white/25">+</span>
+
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-bureau-border/70 pb-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 mb-8 border-b border-white/[0.06]">
         <div>
-          <span className="font-mono text-xs uppercase text-bureau-red tracking-widest">
-            HANDLER AUTHORIZED ENTRY
+          <span className="font-mono text-[10px] uppercase text-bureau-red tracking-[0.24em] block mb-1.5">
+            + HANDLER AUTHORIZED ENTRY
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl text-bureau-paper font-bold">
+          <h2 className="font-serif text-3xl sm:text-4xl text-bureau-paper font-semibold tracking-tight">
             Post New Intel Dispatch
           </h2>
         </div>
-        <div className="font-mono text-[10px] text-bureau-muted tracking-widest uppercase">
+        <div className="font-mono text-[10px] text-bureau-muted tracking-[0.2em] uppercase">
           SEC-FORM // DISPATCH-V2
         </div>
       </div>
 
-      {/* Typewriter-Style Toast Alert */}
+      {/* Typewriter Toast Alert */}
       {toastMessage && (
         <div
           role="alert"
-          className={`mb-6 p-4 border font-mono text-xs tracking-wider flex items-center justify-between animate-fadeIn ${
+          className={`mb-8 py-3.5 px-4 border-l-2 font-mono text-xs tracking-[0.16em] flex items-center justify-between gap-4 animate-fadeIn ${
             toastMessage.type === "success"
-              ? "border-bureau-teal/70 bg-bureau-teal/10 text-bureau-teal"
-              : "border-bureau-red/70 bg-bureau-red/10 text-bureau-red"
+              ? "border-bureau-teal bg-bureau-teal/[0.06] text-bureau-teal"
+              : "border-bureau-red bg-bureau-red/[0.08] text-bureau-red"
           }`}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <span className="animate-pulse">■</span>
             <span>{toastMessage.text}</span>
           </div>
           <button
             type="button"
             onClick={() => setToastMessage(null)}
-            className="text-bureau-paper hover:underline uppercase text-[10px]"
+            className="text-bureau-paper hover:underline uppercase text-[10px] flex-shrink-0"
           >
             [ DISMISS ]
           </button>
         </div>
       )}
 
-      {/* Form Fields */}
-      <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Title Field */}
+      {/* Open Hairline Form */}
+      <form onSubmit={handleSubmit} className="space-y-8">
         <div>
-          <div className="flex items-center justify-between mb-1.5 font-mono text-xs text-bureau-paper">
-            <label htmlFor="dispatch-title" className="tracking-wider uppercase">
+          <div className="flex items-center justify-between mb-2 font-mono text-[11px] text-bureau-paper tracking-[0.18em]">
+            <label htmlFor="dispatch-title" className="uppercase">
               Dispatch Title *
             </label>
-            <span
-              className={`text-[10px] ${
-                title.length > 90 ? "text-bureau-red" : "text-bureau-muted"
-              }`}
-            >
+            <span className={`text-[10px] ${title.length > 90 ? "text-bureau-red" : "text-bureau-muted"}`}>
               {title.length} / 100
             </span>
           </div>
@@ -164,17 +161,16 @@ export function AnnouncementForm({ onSuccess }: AnnouncementFormProps) {
               setTitle(e.target.value);
               playKeyTick();
             }}
-            placeholder="e.g. CRITICAL PROTOCOL REVISION: LABORATORY DECONTAMINATION"
-            className="w-full bg-[#07090c] border border-bureau-border px-4 py-2.5 min-h-[44px] text-base sm:text-sm text-bureau-paper placeholder-bureau-muted/40 font-sans focus:outline-none focus:border-bureau-teal transition-colors"
+            placeholder="e.g. ROUND 2 UNLOCKED: CODON SEQUENCE VERIFIED"
+            className="w-full bg-white/[0.02] border-b border-white/[0.14] px-3 py-3 min-h-[44px] text-base sm:text-sm text-bureau-paper placeholder-bureau-muted/40 font-sans focus:outline-none focus:border-bureau-teal transition-colors"
           />
         </div>
 
-        {/* Category & Date Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10">
           <div>
             <label
               htmlFor="dispatch-category"
-              className="block font-mono text-xs text-bureau-paper tracking-wider uppercase mb-1.5"
+              className="block font-mono text-[11px] text-bureau-paper tracking-[0.18em] uppercase mb-2"
             >
               Category Classification *
             </label>
@@ -185,10 +181,10 @@ export function AnnouncementForm({ onSuccess }: AnnouncementFormProps) {
                 setCategory(e.target.value as AnnouncementCategory);
                 playKeyTick();
               }}
-              className="w-full bg-[#07090c] border border-bureau-border px-4 py-2.5 min-h-[44px] text-base sm:text-sm text-bureau-paper font-mono focus:outline-none focus:border-bureau-teal transition-colors"
+              className="w-full bg-[#070A0F] border-b border-white/[0.14] px-3 py-3 min-h-[44px] text-base sm:text-sm text-bureau-paper font-mono focus:outline-none focus:border-bureau-teal transition-colors"
             >
-              <option value="Event">Event (Symposia & Workshops)</option>
-              <option value="Deadline">Deadline (Abstracts & Submissions)</option>
+              <option value="Event">Event (Symposia &amp; Workshops)</option>
+              <option value="Deadline">Deadline (Abstracts &amp; Submissions)</option>
               <option value="Urgent">Urgent (Immediate Protocol Alert)</option>
               <option value="General">General (General Briefing)</option>
             </select>
@@ -197,7 +193,7 @@ export function AnnouncementForm({ onSuccess }: AnnouncementFormProps) {
           <div>
             <label
               htmlFor="dispatch-date"
-              className="block font-mono text-xs text-bureau-paper tracking-wider uppercase mb-1.5"
+              className="block font-mono text-[11px] text-bureau-paper tracking-[0.18em] uppercase mb-2"
             >
               Target Event Date (Optional)
             </label>
@@ -209,29 +205,24 @@ export function AnnouncementForm({ onSuccess }: AnnouncementFormProps) {
                 setEventDate(e.target.value);
                 playKeyTick();
               }}
-              className="w-full bg-[#07090c] border border-bureau-border px-4 py-2.5 min-h-[44px] text-base sm:text-sm text-bureau-paper font-mono focus:outline-none focus:border-bureau-teal transition-colors"
+              className="w-full bg-[#070A0F] border-b border-white/[0.14] px-3 py-3 min-h-[44px] text-base sm:text-sm text-bureau-paper font-mono focus:outline-none focus:border-bureau-teal transition-colors"
             />
           </div>
         </div>
 
-        {/* Message Body Field */}
         <div>
-          <div className="flex items-center justify-between mb-1.5 font-mono text-xs text-bureau-paper">
-            <label htmlFor="dispatch-message" className="tracking-wider uppercase">
+          <div className="flex items-center justify-between mb-2 font-mono text-[11px] text-bureau-paper tracking-[0.18em]">
+            <label htmlFor="dispatch-message" className="uppercase">
               Intel Message Body *
             </label>
-            <span
-              className={`text-[10px] ${
-                message.length > 900 ? "text-bureau-red" : "text-bureau-muted"
-              }`}
-            >
+            <span className={`text-[10px] ${message.length > 900 ? "text-bureau-red" : "text-bureau-muted"}`}>
               {message.length} / 1000
             </span>
           </div>
           <textarea
             id="dispatch-message"
             required
-            rows={5}
+            rows={4}
             maxLength={1000}
             value={message}
             onChange={(e) => {
@@ -239,42 +230,39 @@ export function AnnouncementForm({ onSuccess }: AnnouncementFormProps) {
               playKeyTick();
             }}
             placeholder="Provide comprehensive briefing details, location parameters, and operative directives..."
-            className="w-full bg-[#07090c] border border-bureau-border p-4 text-base sm:text-sm text-bureau-paper placeholder-bureau-muted/40 font-sans focus:outline-none focus:border-bureau-teal transition-colors resize-y"
+            className="w-full bg-white/[0.02] border-b border-white/[0.14] p-3 text-base sm:text-sm text-bureau-paper placeholder-bureau-muted/40 font-sans leading-relaxed focus:outline-none focus:border-bureau-teal transition-colors resize-y"
           />
         </div>
 
-        {/* Pinned Checkbox */}
-        <div className="flex items-center gap-3">
-          <input
-            id="dispatch-pinned"
-            type="checkbox"
-            checked={pinned}
-            onChange={(e) => {
-              setPinned(e.target.checked);
-              playKeyTick();
-            }}
-            className="w-4 h-4 rounded border-bureau-border bg-[#07090c] text-bureau-teal focus:ring-bureau-teal"
-          />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-2">
           <label
             htmlFor="dispatch-pinned"
-            className="font-mono text-xs text-bureau-paper select-none cursor-pointer tracking-wider"
+            className="inline-flex items-center gap-3 font-mono text-xs text-bureau-paper select-none cursor-pointer tracking-[0.16em]"
           >
-            PIN DISPATCH TO TOP OF BUREAU FEED (PRIORITY FLAG)
+            <input
+              id="dispatch-pinned"
+              type="checkbox"
+              checked={pinned}
+              onChange={(e) => {
+                setPinned(e.target.checked);
+                playKeyTick();
+              }}
+              className="w-4 h-4 accent-bureau-teal"
+            />
+            <span>PIN DISPATCH TO TOP OF FEED</span>
           </label>
-        </div>
 
-        {/* Submit Button */}
-        <div className="pt-2">
           <button
             type="submit"
             disabled={loading}
-            className="w-full sm:w-auto font-mono text-xs uppercase tracking-[0.2em] font-bold bg-bureau-teal text-bureau-base px-8 py-3.5 hover:bg-white transition-colors duration-200 disabled:opacity-50"
+            className="w-full sm:w-auto font-mono text-xs uppercase tracking-[0.22em] font-semibold bg-bureau-teal text-[#05070A] px-8 py-3.5 min-h-[46px] hover:bg-white transition-colors duration-200 disabled:opacity-50"
           >
-            {loading ? "[ ENCRYPTING & BROADCASTING... ]" : "[ TRANSMIT INTEL DISPATCH ]"}
+            {loading ? "ENCRYPTING & BROADCASTING..." : "TRANSMIT INTEL DISPATCH →"}
           </button>
         </div>
       </form>
     </div>
   );
 }
+
 export default AnnouncementForm;

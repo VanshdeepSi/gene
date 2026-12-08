@@ -111,30 +111,30 @@ export default function OrganiserDashboardPage() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-bureau-base pt-24 pb-20 px-4 sm:px-6 lg:px-8">
-      {/* Top Header & Clearances */}
-      <div className="max-w-7xl mx-auto mb-10 border-b border-bureau-border/70 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs">
+    <div className="w-full min-h-screen pt-24 sm:pt-28 pb-20 px-4 sm:px-6 lg:px-10">
+      {/* Top Status & Clearances Rail */}
+      <div className="max-w-7xl mx-auto mb-10 border-b border-white/[0.08] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[11px] tracking-[0.18em] uppercase">
         <div className="flex items-center gap-3">
           <Link
             href="/"
             onClick={() => playKeyTick()}
-            className="text-bureau-muted hover:text-bureau-teal transition-colors min-h-[44px] flex items-center"
+            className="text-bureau-muted hover:text-bureau-teal transition-colors min-h-[40px] flex items-center"
           >
             ← INCIDENT HUB
           </Link>
-          <span className="text-bureau-border">/</span>
-          <span className="text-bureau-red font-bold tracking-widest uppercase">
+          <span className="text-white/15">/</span>
+          <span className="text-bureau-red font-semibold">
             HANDLER COMMAND TERMINAL
           </span>
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-4">
-          <span className="text-bureau-muted text-[11px]">
+        <div className="flex items-center justify-between sm:justify-end gap-6">
+          <span className="text-bureau-muted text-[10px]">
             CLEARANCE: <span className="text-bureau-teal font-semibold">LEVEL-5-HANDLER</span>
           </span>
           <button
             onClick={handleLogout}
-            className="font-mono text-xs text-bureau-paper hover:text-bureau-red border border-bureau-border px-3.5 py-1.5 min-h-[40px] flex items-center justify-center uppercase tracking-wider hover:border-bureau-red/50 transition-colors"
+            className="font-mono text-[11px] text-bureau-paper hover:text-bureau-red uppercase tracking-[0.2em] transition-colors py-1"
           >
             [ SECURE LOGOUT ]
           </button>
@@ -142,17 +142,17 @@ export default function OrganiserDashboardPage() {
       </div>
 
       {/* Main Handler Header */}
-      <div className="max-w-7xl mx-auto mb-10">
+      <div className="max-w-7xl mx-auto mb-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="classified-stamp mb-3 text-xs">
-              THE MENTALIST // GAME MASTER COMMAND
+            <div className="classified-stamp mb-3 text-[11px]">
+              + THE MENTALIST // GAME MASTER COMMAND
             </div>
-            <h1 className="font-serif text-3xl sm:text-5xl text-bureau-paper font-bold tracking-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl text-bureau-paper font-semibold tracking-tight">
               Incident Dispatch Control
             </h1>
-            <p className="font-sans text-sm text-bureau-muted mt-2 max-w-2xl leading-relaxed">
-              Broadcast live clue drops, emergency directives, round transitions, and tie-breaker alerts to field investigator squads. Transmissions propagate immediately to all active participant terminals.
+            <p className="font-sans text-sm sm:text-base text-bureau-muted mt-2 max-w-2xl leading-[1.68]">
+              Broadcast live clue drops, emergency directives, and round transitions to investigator squads. Updates propagate immediately to all participant terminals.
             </p>
           </div>
           <div>
@@ -160,9 +160,9 @@ export default function OrganiserDashboardPage() {
               href="/participant"
               target="_blank"
               onClick={() => playKeyTick()}
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase text-bureau-teal hover:underline"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-bureau-teal hover:underline"
             >
-              <span>PREVIEW INVESTIGATOR FEED (NEW TAB)</span>
+              <span>PREVIEW INVESTIGATOR FEED</span>
               <span>↗</span>
             </Link>
           </div>
@@ -174,10 +174,10 @@ export default function OrganiserDashboardPage() {
         <div className="max-w-7xl mx-auto mb-8">
           <div
             role="alert"
-            className={`p-4 border font-mono text-xs tracking-wider flex items-center justify-between animate-fadeIn ${
+            className={`py-3.5 px-4 border-l-2 font-mono text-xs tracking-[0.16em] flex items-center justify-between animate-fadeIn ${
               feedbackToast.type === "success"
-                ? "border-bureau-teal bg-bureau-teal/10 text-bureau-teal"
-                : "border-bureau-red bg-bureau-red/10 text-bureau-red"
+                ? "border-bureau-teal bg-bureau-teal/[0.06] text-bureau-teal"
+                : "border-bureau-red bg-bureau-red/[0.08] text-bureau-red"
             }`}
           >
             <div className="flex items-center gap-2">
@@ -201,12 +201,12 @@ export default function OrganiserDashboardPage() {
 
       {/* Section 2: Active Dispatches Management */}
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between border-b border-bureau-border/70 pb-4 mb-6">
+        <div className="flex items-end justify-between border-b border-white/[0.08] pb-4 mb-8">
           <div>
-            <span className="font-mono text-xs uppercase text-bureau-teal tracking-widest">
+            <span className="font-mono text-[10px] uppercase text-bureau-teal tracking-[0.22em] block mb-1">
               MANAGEMENT ARCHIVE
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl text-bureau-paper font-bold">
+            <h2 className="font-serif text-3xl text-bureau-paper font-semibold">
               Active Dispatches ({announcements.length})
             </h2>
           </div>
@@ -215,22 +215,22 @@ export default function OrganiserDashboardPage() {
               playKeyTick();
               fetchDispatches();
             }}
-            className="font-mono text-xs text-bureau-muted hover:text-bureau-paper border border-bureau-border px-3 py-1 uppercase"
+            className="font-mono text-[11px] text-bureau-muted hover:text-bureau-teal uppercase tracking-[0.18em] py-1 transition-colors"
           >
             [ REFRESH FEED ]
           </button>
         </div>
 
         {loading ? (
-          <div className="p-12 border border-bureau-border text-center font-mono text-xs text-bureau-muted animate-pulse">
+          <div className="py-12 text-center font-mono text-xs tracking-[0.2em] text-bureau-muted animate-pulse">
             RETRIEVING DOSSIER INVENTORY...
           </div>
         ) : announcements.length === 0 ? (
-          <div className="p-12 border border-bureau-border text-center font-mono text-xs text-bureau-muted">
-            NO DISPATCH RECORDS FOUND IN /data/announcements.json
+          <div className="py-12 text-center font-mono text-xs text-bureau-muted">
+            NO DISPATCH RECORDS FOUND IN ARCHIVE
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
             {announcements.map((dispatch) => (
               <AnnouncementCard
                 key={dispatch.id}

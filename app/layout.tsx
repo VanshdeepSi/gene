@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, JetBrains_Mono, Inter } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { MagnifierCursor } from "@/components/MagnifierCursor";
 import { Navbar } from "@/components/Navbar";
@@ -19,9 +23,9 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -64,10 +68,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jetbrains.variable} ${inter.variable}`}
+      className={`${cormorant.variable} ${jetbrains.variable} ${jakarta.variable}`}
     >
-      <body className="bg-bureau-base text-bureau-paper antialiased min-h-screen flex flex-col selection:bg-bureau-teal selection:text-bureau-base">
-        {/* SVG Filter for Hand-made Stamp Irregularities (feTurbulence) */}
+      <body className="bg-bureau-base text-bureau-paper antialiased min-h-screen flex flex-col selection:bg-bureau-teal selection:text-bureau-base relative">
+        {/* SVG Filter for Forensic Ink Stamp Irregularities */}
         <svg
           aria-hidden="true"
           style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}
@@ -82,26 +86,38 @@ export default function RootLayout({
             <feDisplacementMap
               in="SourceGraphic"
               in2="noise"
-              scale="2.5"
+              scale="2.2"
               xChannelSelector="R"
               yChannelSelector="G"
             />
           </filter>
         </svg>
 
-        {/* Global Forensic Magnifying Glass Cursor for desktop */}
+        {/* Global Atmospheric Obsidian Layers: Faint Micro-grid illuminated only near cursor + Film Grain + Depth Vignette */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+        >
+          <div className="hidden md:block absolute inset-0 cursor-lit-grid opacity-90" />
+          <div className="absolute inset-0 film-grain opacity-75" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,transparent_0%,rgba(5,7,10,0.65)_75%,rgba(5,7,10,0.92)_100%)]" />
+        </div>
+
+        {/* Global UV Forensic Magnifying Lens Cursor */}
         <MagnifierCursor />
 
         {/* Intro Session Loader */}
         <Loader />
 
-        {/* Bureau Global Navbar */}
+        {/* Floating Command Rail */}
         <Navbar />
 
         {/* Main Routed Content */}
-        <main className="flex-grow flex flex-col">{children}</main>
+        <main id="top" className="relative z-10 flex-grow flex flex-col">
+          {children}
+        </main>
 
-        {/* Bureau Global Footer */}
+        {/* Obsidian Bureau Footer */}
         <Footer />
       </body>
     </html>
